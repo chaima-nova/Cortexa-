@@ -54,7 +54,7 @@ export function Navbar({ onRequest }: { onRequest: () => void }) {
             onClick={onRequest}
             className="group inline-flex items-center gap-2 rounded-full bg-lime px-4 py-2.5 text-sm font-semibold text-obsidian transition-transform hover:-translate-y-px active:translate-y-0 sm:px-5"
           >
-            Request Access
+            Book a Briefing
             <span aria-hidden className="transition-transform group-hover:translate-x-0.5">→</span>
           </button>
           <button

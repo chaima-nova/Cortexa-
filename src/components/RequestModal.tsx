@@ -6,7 +6,7 @@ interface Props {
   onClose: () => void;
 }
 
-type Status = "idle" | "sending" | "sent" | "error";
+type Status = "idle" | "submitting" | "submitted" | "error";
 
 const ROLES = [
   "Urban planner",
@@ -22,12 +22,14 @@ const FIELD =
 
 export function RequestModal({ open, onClose }: Props) {
   const [status, setStatus] = useState<Status>("idle");
+  const [errorMessage, setErrorMessage] = useState("");
   const dialogRef = useRef<HTMLDivElement>(null);
   const firstFieldRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (!open) return;
     setStatus("idle");
+    setErrorMessage("");
     const prev = document.activeElement as HTMLElement | null;
     document.body.style.overflow = "hidden";
     const t = setTimeout(() => firstFieldRef.current?.focus(), 50);
@@ -59,26 +61,43 @@ export function RequestModal({ open, onClose }: Props) {
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const data = Object.fromEntries(new FormData(e.currentTarget).entries()) as Record<string, string>;
-    const endpoint = import.meta.env.VITE_FORM_ENDPOINT;
-    setStatus("sending");
+    const formData = new FormData(e.currentTarget);
+    const fields = {
+      name: String(formData.get("name") ?? ""),
+      organisation: String(formData.get("organisation") ?? ""),
+      email: String(formData.get("email") ?? ""),
+      role: String(formData.get("role") ?? ""),
+      focus: String(formData.get("focus") ?? ""),
+    };
+    const accessKey = import.meta.env.VITE_WEB3FORMS_KEY;
+    setStatus("submitting");
+    setErrorMessage("");
     try {
-      if (endpoint) {
-        const res = await fetch(endpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({ ...data, source: "cortexa-landing" }),
-        });
-        if (!res.ok) throw new Error(String(res.status));
-      } else if (import.meta.env.VITE_CONTACT_EMAIL) {
-        const to = import.meta.env.VITE_CONTACT_EMAIL;
+      if (!accessKey) throw new Error("Web3Forms access key is not configured.");
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: accessKey,
+          subject: "Cortexa Walkthrough Request",
+          ...fields,
+        }),
+      });
+      const data = (await response.json()) as { success?: boolean; message?: string };
+      if (!data.success) throw new Error(data.message || "Submission failed");
+      setStatus("submitted");
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "Submission failed";
+      const contactEmail = import.meta.env.VITE_CONTACT_EMAIL;
+      if (contactEmail) {
         const body = encodeURIComponent(
-          `Name: ${data.name}\nOrganisation: ${data.org}\nRole: ${data.role}\nEmail: ${data.email}\n\n${data.message ?? ""}`
+          `Name: ${fields.name}\nOrganisation: ${fields.organisation}\nEmail: ${fields.email}\nRole: ${fields.role}\nFocus: ${fields.focus}`
         );
-        window.location.href = `mailto:${to}?subject=${encodeURIComponent("Cortexa walkthrough request")}&body=${body}`;
+        window.location.href = `mailto:${contactEmail}?subject=${encodeURIComponent("Cortexa Walkthrough Request")}&body=${body}`;
+        setErrorMessage("Online submission failed. Your email app should open with the request details; send the email to complete your request.");
+      } else {
+        setErrorMessage(`Submission failed: ${message}`);
       }
-      setStatus("sent");
-    } catch {
       setStatus("error");
     }
   };
@@ -99,10 +118,10 @@ export function RequestModal({ open, onClose }: Props) {
               <Wordmark />
             </div>
             <h2 id="request-title" className="mt-4 text-2xl font-semibold tracking-tight sm:text-3xl">
-              Request a <span className="serif-accent text-lime">private</span> walkthrough
+              Book a <span className="serif-accent text-lime">private</span> briefing
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-white/55">
-              A 30-minute session on a sample district, covering evidence labels, data gaps and human validation.
+              30-minute technical briefing on your heat, canopy, or stormwater priorities.
             </p>
           </div>
           <button
@@ -115,10 +134,10 @@ export function RequestModal({ open, onClose }: Props) {
           </button>
         </div>
 
-        {status === "sent" ? (
+        {status === "submitted" ? (
           <div className="mt-8 rounded-[22px] bg-lime p-6 text-obsidian">
             <div className="font-mono text-[11px] uppercase tracking-wider text-obsidian/60">Request received</div>
-            <p className="mt-2 text-lg font-semibold">Thank you. We'll be in touch to schedule your walkthrough.</p>
+            <p className="mt-2 text-lg font-semibold">Thank you. We'll be in touch to schedule your briefing.</p>
             <button type="button" onClick={onClose} className="mt-5 rounded-full bg-obsidian px-5 py-2.5 text-sm font-semibold text-white">
               Back to the page
             </button>
@@ -132,7 +151,7 @@ export function RequestModal({ open, onClose }: Props) {
               </label>
               <label className="grid gap-1.5">
                 <span className="font-mono text-[11px] uppercase tracking-wider text-white/45">Organisation</span>
-                <input name="org" required autoComplete="organization" className={FIELD} placeholder="City / firm" />
+                <input name="organisation" required autoComplete="organization" className={FIELD} placeholder="City / firm" />
               </label>
             </div>
             <label className="grid gap-1.5">
@@ -150,19 +169,17 @@ export function RequestModal({ open, onClose }: Props) {
             </label>
             <label className="grid gap-1.5">
               <span className="font-mono text-[11px] uppercase tracking-wider text-white/45">Focus (optional)</span>
-              <textarea name="message" rows={3} className={`${FIELD} resize-none`} placeholder="Heat, greening, stormwater… which districts?" />
+              <textarea name="focus" rows={3} className={`${FIELD} resize-none`} placeholder="Heat, canopy, stormwater… which districts?" />
             </label>
-            {status === "error" && (
-              <p className="text-sm text-[#FF8C73]">The request didn't go through. Please try again in a moment.</p>
-            )}
+            {status === "error" && <p className="text-sm text-[#FF8C73]">{errorMessage}</p>}
             <button
               type="submit"
-              disabled={status === "sending"}
+              disabled={status === "submitting"}
               className="mt-2 rounded-full bg-lime px-6 py-3.5 text-sm font-semibold text-obsidian transition hover:-translate-y-0.5 disabled:opacity-60"
             >
-              {status === "sending" ? "Sending…" : "Request Walkthrough →"}
+              {status === "submitting" ? "Sending…" : "Book a Briefing →"}
             </button>
-            <p className="text-center font-mono text-[10.5px] text-white/35">We only use your details to arrange the walkthrough.</p>
+            <p className="text-center font-mono text-[10.5px] text-white/35">We only use your details to arrange the briefing.</p>
           </form>
         )}
       </div>

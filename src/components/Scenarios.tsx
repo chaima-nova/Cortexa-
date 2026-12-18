@@ -34,7 +34,7 @@ export function Scenarios() {
             </h2>
           </div>
           <span className="self-start rounded-full border border-white/15 px-3 py-1.5 font-mono text-[11px] text-white/55 sm:self-auto">
-            Illustrative scenarios · not customer quotes
+            Sample Workflows · Operator Scenarios
           </span>
         </div>
 

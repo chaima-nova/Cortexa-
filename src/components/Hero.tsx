@@ -106,7 +106,7 @@ export function Hero({ active, onSelect, onRequest }: Props) {
         <div className="relative flex flex-col overflow-hidden rounded-[28px] bg-sage p-6 text-obsidian sm:rounded-[34px] sm:p-10 xl:p-12">
           <div className="rise flex flex-wrap gap-2" style={{ "--d": "0ms" } as React.CSSProperties}>
             <span className="inline-flex items-center gap-2 rounded-full bg-obsidian px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider text-lime">
-              <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-lime" /> TRL 3–4 · Research preview
+              <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-lime" /> Early Access · Live System Preview
             </span>
             {["Urban heat", "Greening", "Water resilience"].map((t) => (
               <span key={t} className="rounded-full border border-obsidian/15 bg-white/40 px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider text-obsidian/75">
@@ -156,7 +156,7 @@ export function Hero({ active, onSelect, onRequest }: Props) {
               onClick={onRequest}
               className="inline-flex items-center gap-2 rounded-full border border-obsidian/25 px-6 py-3.5 text-sm font-semibold text-obsidian transition-colors hover:bg-obsidian hover:text-white"
             >
-              Request Walkthrough
+              Book a Briefing
             </button>
           </div>
 

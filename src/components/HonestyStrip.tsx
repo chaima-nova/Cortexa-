@@ -34,7 +34,7 @@ export function HonestyStrip({ onRequest }: { onRequest: () => void }) {
               onClick={onRequest}
               className="group mt-8 inline-flex items-center gap-3 rounded-full bg-obsidian px-6 py-4 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
             >
-              Request Private Walkthrough
+              Book a Briefing
               <span aria-hidden className="grid h-6 w-6 place-items-center rounded-full bg-lime text-xs text-obsidian transition-transform group-hover:rotate-45">
                 ↗
               </span>

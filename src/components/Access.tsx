@@ -44,7 +44,7 @@ export function Access({ onRequest }: { onRequest: () => void }) {
           <div data-reveal>
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-lime">(06) · Access &amp; pricing</p>
             <h2 id="access-title" className="mt-4 max-w-[720px] text-[clamp(2rem,4.4vw,3.6rem)] font-semibold leading-[1.02] tracking-[-0.04em]">
-              Pilots, <span className="serif-accent">not</span> promises.
+              Scoped Deployments. <span className="serif-accent">Verifiable</span> Evidence.
             </h2>
           </div>
           <p data-reveal className="max-w-[440px] text-base leading-relaxed text-white/60">

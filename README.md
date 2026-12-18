@@ -51,12 +51,12 @@ npm run build      # outputs dist/
 npm run preview    # serve the production build locally
 ```
 
-## Form (optional)
+## Briefing request form
 
-Copy `.env.example` to `.env` and set one of:
+Copy `.env.example` to `.env` and set:
 
-- `VITE_FORM_ENDPOINT`: JSON POST endpoint (e.g. Formspree)
-- `VITE_CONTACT_EMAIL`: fallback `mailto:` address
+- `VITE_WEB3FORMS_KEY`: Web3Forms access key used to submit briefing requests
+- `VITE_CONTACT_EMAIL`: optional `mailto:` fallback when Web3Forms is unavailable or submission fails
 
 ## Commit to GitHub
 

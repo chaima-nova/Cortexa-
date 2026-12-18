@@ -1,9 +1,9 @@
 /// <reference types="vite/client" />
 
 interface ImportMetaEnv {
-  /** Optional: POST endpoint (Formspree, Basin, your API…) for the Request Access form. */
-  readonly VITE_FORM_ENDPOINT?: string;
-  /** Optional: fallback contact address used via mailto: when no endpoint is set. */
+  /** Web3Forms access key for the briefing request form. */
+  readonly VITE_WEB3FORMS_KEY?: string;
+  /** Optional: fallback contact address used via mailto: when Web3Forms is unavailable. */
   readonly VITE_CONTACT_EMAIL?: string;
 }
 

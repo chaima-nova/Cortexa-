@@ -26,10 +26,10 @@ export function Footer({ onRequest }: { onRequest: () => void }) {
           <div>
             <div className="font-mono text-[11px] uppercase tracking-wider text-white/35">Contact</div>
             <button type="button" onClick={onRequest} className="mt-4 text-sm text-white/70 underline-offset-4 hover:text-lime hover:underline">
-              Request Private Walkthrough →
+              Book a Briefing →
             </button>
             <p className="mt-6 rounded-2xl border border-white/10 p-4 font-mono text-[11px] leading-relaxed text-white/45">
-              Experimental research system (TRL 3–4). Signals are not predictions and require human validation.
+              District-scale climate intelligence with traceable provenance.
             </p>
           </div>
         </div>
