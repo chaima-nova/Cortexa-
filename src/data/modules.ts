@@ -30,7 +30,7 @@ export const MODULES: CortexaModule[] = [
     shortName: "Watch",
     name: "City Watch",
     kicker: "Spatial view of the district, now",
-    file: "city-watch.png",
+    file: "city-watch.jpg",
     brandMask: false,
     summary:
       "Light-mode 3D aerial district map with Zone A / Zone B boundaries, 10m Sentinel-2 LST, NDVI, NDWI, Mobility and Infrastructure layers, plus Before / Projected After scenario controls.",
@@ -47,7 +47,7 @@ export const MODULES: CortexaModule[] = [
     shortName: "Memory",
     name: "City Memory",
     kicker: "How the district changed, 2018–2024",
-    file: "city-memory.png",
+    file: "city-memory.jpg",
     brandMask: false,
     summary:
       "Multi-year spatial drift and land-cover timelines tracking surface temperature, canopy moisture, impervious surface and runoff coefficient shifts across Zone A and Zone B.",
@@ -64,7 +64,7 @@ export const MODULES: CortexaModule[] = [
     shortName: "Discovery",
     name: "Discovery Engine",
     kicker: "Relationships nobody asked about yet",
-    file: "discovery-engine.png",
+    file: "discovery-engine.jpg",
     brandMask: false,
     summary:
       "Candidate cross-variable flow connecting Land Surface Temp (LST, 31.4°C max), Impervious Surface % and Traffic / Mobility Density, scored by 84% spatial correlation, +3 Hour Lag and 92% historical pattern match.",
@@ -81,7 +81,7 @@ export const MODULES: CortexaModule[] = [
     shortName: "Warnings",
     name: "Early Warnings",
     kicker: "24–72h lead time, with stated limits",
-    file: "early-warnings.png",
+    file: "early-warnings.jpg",
     brandMask: false,
     summary:
       "Emerging-stress briefing for D-04 Corridor (3.4 km²) over a 24–72h lead window with 78% historical similarity across 8 analogues and explicit Knowledge Boundaries.",
