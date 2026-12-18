@@ -1,0 +1,245 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-obsidian: #111315;
+  --color-ink: #181b20;
+  --color-sage: #dcefa4;
+  --color-lime: #d8fa72;
+  --color-paper: #f4f5f7;
+  --color-cobalt: #2b31ff;
+  --color-violet: #8b4dff;
+  --color-coral: #ff6b4a;
+}
+
+/* ---------- Base ---------- */
+html {
+  scroll-behavior: smooth;
+  background: #111315;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  @apply bg-obsidian font-sans text-white antialiased;
+  font-feature-settings: "ss01", "cv11";
+}
+section[id] {
+  scroll-margin-top: 96px;
+}
+::selection {
+  background: #d8fa72;
+  color: #111315;
+}
+.serif-accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- Hero load-in ---------- */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(22px); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+.rise {
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+
+/* ---------- Hero stage: drifting squares & floating tags ---------- */
+@keyframes drift {
+  0% { transform: translate3d(0, 0, 0) rotate(var(--r0, 0deg)); }
+  33% { transform: translate3d(var(--dx, 14px), calc(var(--dy, -18px) * -0.6), 0) rotate(calc(var(--r0, 0deg) + 8deg)); }
+  66% { transform: translate3d(calc(var(--dx, 14px) * -0.7), var(--dy, -18px), 0) rotate(calc(var(--r0, 0deg) - 6deg)); }
+  100% { transform: translate3d(0, 0, 0) rotate(var(--r0, 0deg)); }
+}
+.drift {
+  animation: drift var(--dur, 18s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+@keyframes bob {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(var(--tilt, 0deg)); }
+  50% { transform: translate3d(0, -12px, 0) rotate(calc(var(--tilt, 0deg) * -1)); }
+}
+.bob {
+  animation: bob var(--dur, 7s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+.stage-gradient {
+  background:
+    radial-gradient(120% 80% at 100% 100%, rgba(255, 107, 74, 0.95) 0%, rgba(255, 107, 74, 0) 55%),
+    radial-gradient(90% 70% at 0% 0%, rgba(43, 49, 255, 1) 0%, rgba(43, 49, 255, 0) 60%),
+    linear-gradient(135deg, #2b31ff 0%, #8b4dff 52%, #ff6b4a 100%);
+}
+.stage-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(70% 60% at 50% 50%, #000 30%, transparent 100%);
+}
+.grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  opacity: 0.18;
+}
+
+/* ---------- 3D laptop ---------- */
+.laptop-scene {
+  perspective: 1400px;
+  perspective-origin: 50% 40%;
+}
+.laptop {
+  --rx: 10deg;
+  --ry: -16deg;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  will-change: transform;
+}
+.laptop-lid {
+  transform: translateZ(0);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.08) inset,
+    0 50px 80px -30px rgba(10, 6, 40, 0.65),
+    0 30px 40px -25px rgba(10, 6, 40, 0.5);
+}
+.laptop-glare {
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 38%);
+  transform: translateX(var(--glare, 0%));
+}
+
+/* Screenshot container: container units let the brand mask scale with the image */
+.screen {
+  container-type: inline-size;
+}
+.brand-mask-title {
+  font-size: 1.04cqw;
+  line-height: 1.1;
+}
+.brand-mask-sub {
+  font-size: 0.62cqw;
+  line-height: 1.2;
+}
+.brand-mask-logo {
+  width: 2.1cqw;
+  height: 2.1cqw;
+}
+
+/* ---------- Scroll reveal: shared keyframes ---------- */
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(44px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes reveal-left {
+  from { opacity: 0; transform: translateX(-40px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes reveal-scale {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes grow-y {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+@keyframes progress-x {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* (a) Native CSS scroll-driven animations */
+html.sda [data-reveal] {
+  animation: reveal-up linear both;
+  animation-timeline: view();
+  animation-range: entry 4% cover 26%;
+}
+html.sda [data-reveal="left"] { animation-name: reveal-left; }
+html.sda [data-reveal="scale"] { animation-name: reveal-scale; }
+html.sda .wf-line {
+  transform-origin: top;
+  animation: grow-y linear both;
+  animation-timeline: view();
+  animation-range: cover 10% cover 65%;
+}
+html.sda .scroll-progress {
+  display: block;
+  transform-origin: left;
+  animation: progress-x linear both;
+  animation-timeline: scroll(root block);
+}
+
+/* (b) IntersectionObserver fallback */
+html.io [data-reveal] {
+  opacity: 0;
+  transform: translateY(36px);
+  transition:
+    opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--d, 0ms);
+}
+html.io [data-reveal="left"] { transform: translateX(-36px); }
+html.io [data-reveal="scale"] { transform: scale(0.94); }
+html.io [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+html.io .wf-line {
+  transform-origin: top;
+  transform: scaleY(0);
+  transition: transform 1.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+html.io .wf-line.is-in { transform: scaleY(1); }
+.scroll-progress { display: none; }
+
+/* ---------- Misc ---------- */
+.tab-progress {
+  transform-origin: left;
+  animation: progress-x 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee {
+  animation: marquee 38s linear infinite;
+}
+@keyframes pulse-dot {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(216, 250, 114, 0.6); }
+  50% { box-shadow: 0 0 0 6px rgba(216, 250, 114, 0); }
+}
+.pulse-dot { animation: pulse-dot 2.2s ease-in-out infinite; }
+
+.gap-stripes {
+  background: repeating-linear-gradient(-45deg, rgba(17, 19, 21, 0.18) 0 4px, transparent 4px 9px);
+}
+.dot-grid {
+  background-image: radial-gradient(rgba(17, 19, 21, 0.12) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+@keyframes modal-in {
+  from { opacity: 0; transform: translateY(16px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+.modal-in { animation: modal-in 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.fade-in { animation: fade-in 0.25s ease both; }
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  html.sda [data-reveal], html.sda .wf-line { animation: none; }
+  html.io [data-reveal] { opacity: 1; transform: none; }
+  html.io .wf-line { transform: none; }
+}
